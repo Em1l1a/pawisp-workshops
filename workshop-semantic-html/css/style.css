@@ -46,3 +46,43 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 }
+/* Czytelne formatowanie strony */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  padding: 24px;
+}
+
+header, main, article.event, footer {
+  max-width: 950px;
+  margin: 0 0 30px;
+}
+
+h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+h2 { font-size: 1.6rem; font-weight: 700; margin: 24px 0 12px; }
+h3 { font-size: 1.3rem; font-weight: 700; margin: 18px 0 10px; }
+h4 { font-size: 1.1rem; font-weight: 700; margin: 14px 0 8px; }
+p { margin-bottom: 14px; }
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+ul { list-style: disc; padding-left: 26px; margin-bottom: 16px; }
+ol { list-style: decimal; padding-left: 26px; margin-bottom: 16px; }
+li { margin-bottom: 6px; }
+
+mark { background-color: #fff3a8; padding: 0 4px; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+blockquote { margin: 16px 0; padding: 10px 16px; border-left: 3px solid #999; }
+aside { padding: 12px 16px; background: #f4f4f4; margin: 16px 0; }
+
+th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+fieldset { border: 1px solid #ccc; padding: 14px; margin-bottom: 14px; }
