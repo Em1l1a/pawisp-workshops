@@ -2,13 +2,12 @@
 <html lang="pl">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
     <title>Moje podróże - blog podróżniczy</title>
   </head>
 
-  <body>
+  <body id="gora">
     <header id="naglowek-strony">
       <h1>Podróże małe i duże</h1>
       <p>Blog o odkrywaniu nowych miejsc, kultur i niezapomnianych przygodach.</p>
@@ -20,6 +19,7 @@
           <li><a href="#artykuly">Artykuły</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#plan-podrozy">Plan podróży</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
     </header>
@@ -27,7 +27,7 @@
     <main>
       <section id="o-mnie">
         <h2>O mnie</h2>
-        
+
         <img src="img/face.png" alt="Portret Emilii - autorki bloga podróżniczego" width="150" height="150">
 
         <p>
@@ -37,31 +37,33 @@
 
         <p>
           Inspiracji do kolejnych wyjazdów szukam między innymi na stronie
-          <a href="https://national-geographic.pl">National Geographic Polska</a>.
+          <a href="https://national-geographic.pl" target="_blank" rel="noopener noreferrer">National Geographic Polska</a>.
         </p>
       </section>
 
       <section id="kraje">
         <h2>Kraje, które odwiedziłam</h2>
         <p>Odkryj miejsca, które udało mi się odwiedzić.</p>
+
         <ul>
           <li>
-            <strong>Polska</strong> - Kraj pełen kontrastów, w którym najbardziej urzekły mnie bieszczadzkie szlaki.
+            <strong>Polska</strong> – Kraj pełen kontrastów, w którym najbardziej urzekły mnie bieszczadzkie szlaki.
             <ul>
               <li>Kraków</li>
               <li>Warszawa</li>
               <li>Gdańsk</li>
             </ul>
           </li>
-          <li><strong>Hiszpania</strong> - Zapamiętałam niesamowitą architekturę Antoniego Gaudiego w Barcelonie.</li>
-          <li><strong>Włochy</strong> - Warto tam pojechać dla prawdziwej neapolitańskiej pizzy i klimatycznych uliczek Rzymu.</li>
-          <li><strong>Czechy</strong> - Praga urzekła mnie swoim urokliwym mostem Karola oraz wieczornym klimatem.</li>
-          <li><strong>Grecja</strong> - Zachwyciły mnie tam biało-niebieskie domki na Santorini oraz antyczny Akropol.</li>
+          <li><strong>Hiszpania</strong> – Zapamiętałam niesamowitą architekturę Antoniego Gaudiego w Barcelonie.</li>
+          <li><strong><data value="IT">Włochy</data></strong> – Warto tam pojechać dla prawdziwej neapolitańskiej pizzy i klimatycznych uliczek Rzymu.</li>
+          <li><strong>Czechy</strong> – Praga urzekła mnie swoim urokliwym mostem Karola oraz wieczornym klimatem.</li>
+          <li><strong>Grecja</strong> – Zachwyciły mnie tam biało-niebieskie domki na Santorini oraz antyczny Akropol.</li>
         </ul>
       </section>
 
       <section id="artykuly">
         <h2>Artykuły z podróży</h2>
+        <p>Przykładowy wynik dla hasła Rzym</p>
         <p>Przeczytaj relacje i wspomnienia z moich podróży.</p>
 
         <ul>
@@ -72,9 +74,8 @@
 
         <article id="weekend-w-rzymie">
           <header>
-            <h3>Weekend w Rzymie – wieczne miasto w trzy dni</h3>
-            <p>Autor: Emilia Zmitrowicz</p>
-            <p>Data publikacji: <time datetime="2026-11-07">7 listopada 2026</time></p>
+            <h3>Weekend w <mark>Rzymie</mark> – wieczne miasto w trzy dni</h3>
+            <p>Autorka: Emilia Zmitrowicz | Data publikacji: <time datetime="2026-11-07">7 listopada 2026</time></p>
           </header>
 
           <img src="img/Rzym.jpg" alt="Widok na zabytki i rzymską architekturę Koloseum" width="600" height="400">
@@ -90,9 +91,9 @@
           <blockquote cite="https://national-geographic.pl">
             <p>Rzym to nie tylko stolica Włoch, ale przede wszystkim żywe muzeum, w którym współczesność bezustannie przeplata się ze starożytnością.</p>
           </blockquote>
-          
+
           <p>
-            — Cytat pochodzi z artykułu pt. <cite><a href="https://national-geographic.pl">Rzym: co warto zobaczyć? Atrakcje Wiecznego Miasta</a></cite>.
+            — Cytat pochodzi z artykułu pt. <cite><a href="https://national-geographic.pl" target="_blank" rel="noopener noreferrer">Rzym: co warto zobaczyć? Atrakcje Wiecznego Miasta</a></cite>.
           </p>
 
           <aside>
@@ -106,13 +107,18 @@
             <li>Watykan i Bazylika św. Piotra</li>
             <li>Fontanna di Trevi o zachodzie słońca</li>
           </ul>
+
+          <p>
+            <label for="trudnosc-spaceru">Trudność spaceru</label>
+            <meter id="trudnosc-spaceru" min="1" max="5" value="2"></meter>
+            2 na 5
+          </p>
         </article>
 
         <article id="weekend-w-pradze">
           <header>
             <h3>Magiczna Praga – urok stolicy Czech</h3>
-            <p>Autor: Emilia Zmitrowicz</p>
-            <p>Data publikacji: <time datetime="2026-11-08">8 listopada 2026</time></p>
+            <p>Autorka: Emilia Zmitrowicz | Data publikacji: <time datetime="2026-11-08">8 listopada 2026</time></p>
           </header>
 
           <img src="img/mainArticlePhoto.png" alt="Malowniczy widok na krajobraz podczas podróży zagranicznej" width="600" height="400">
@@ -135,8 +141,7 @@
         <article id="uroki-santorini">
           <header>
             <h3>Słoneczne Santorini – grecki raj na ziemi</h3>
-            <p>Autor: Emilia Zmitrowicz</p>
-            <p>Data publikacji: <time datetime="2026-11-09">9 listopada 2026</time></p>
+            <p>Autorka: Emilia Zmitrowicz | Data publikacji: <time datetime="2026-11-09">9 listopada 2026</time></p>
           </header>
 
           <p>
@@ -154,11 +159,10 @@
           </ul>
         </article>
       </section>
-
       <section id="galeria">
         <h2>Galeria</h2>
         <p>Zobacz zdjęcia z odwiedzonych miejsc.</p>
-        
+
         <figure>
           <a href="img/praga.jpg" target="_blank">
             <img src="img/praga.jpg" alt="Widok na dachy budynków i architekturę Pragi o zmierzchu" width="300" height="200">
@@ -184,51 +188,165 @@
       <section id="plan-podrozy">
         <h2>Plan mojej kolejnej podróży</h2>
         <p>Moim kolejnym celem jest słoneczna Portugalia, a w szczególności Lizbona i wybrzeże Algarve.</p>
+
         <ol>
-          <li>Wybór dogodnego terminu urlopu na przełomie wiosny i lata.</li>
-          <li>Zakup biletów lotniczych oraz rezerwacja samochodu na miejscu.</li>
-          <li>Znalezienie klimatycznych noclegów blisko centrum i plaży.</li>
-          <li>Zaplanowanie szczegółowej trasy zwiedzania punktów widokowych.</li>
-          <li>Spakowanie ubrań dopasowanych do słonecznej pogody oraz wygodnych butów.</li>
+          <li>Wybór terminu – wykonane.</li>
+          <li>Rezerwacja lotu – wykonane.</li>
+          <li>Rezerwacja noclegu – wykonane.</li>
+          <li>Zaplanowanie trasy.</li>
+          <li>Pakowanie.</li>
         </ol>
+
+        <p>
+          <label for="postep-podrozy">Postęp przygotowań</label>
+          <progress id="postep-podrozy" value="3" max="5"></progress>
+          Ukończono 3 z 5 kroków
+        </p>
+
+        <table>
+          <caption>Przykładowy budżet weekendu w Rzymie dla jednej osoby</caption>
+          <thead>
+            <tr>
+              <th scope="col">Wydatek</th>
+              <th scope="col">Koszt (PLN)</th>
+              <th scope="col">Uwagi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Lot w obie strony</th>
+              <td>420</td>
+              <td>Cena za jedną osobę</td>
+            </tr>
+            <tr>
+              <th scope="row">Nocleg</th>
+              <td>300</td>
+              <td>Dwie noce</td>
+            </tr>
+            <tr>
+              <th scope="row">Jedzenie</th>
+              <td>180</td>
+              <td>Trzy dni</td>
+            </tr>
+            <tr>
+              <th scope="row">Transport miejski</th>
+              <td>60</td>
+              <td>Przejazdy na miejscu</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Razem</th>
+              <td>960 zł</td>
+              <td>Budżet ćwiczeniowy</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <button type="button" id="otworz-pakowanie">
+          Otwórz listę rzeczy do spakowania
+        </button>
+
+        <dialog id="pakowanie" aria-labelledby="tytul-pakowania">
+          <h3 id="tytul-pakowania">Co spakować do Portugalii?</h3>
+
+          <ul>
+            <li>Dokument tożsamości</li>
+            <li>Butelka wielorazowa na wodę</li>
+            <li>Wygodne buty do chodzenia</li>
+            <li>Powerbank</li>
+          </ul>
+
+          <button type="button" id="zamknij-pakowanie">
+            Zamknij
+          </button>
+        </dialog>
+      </section>
+
+      <section id="faq">
+        <h2>Najczęstsze pytania</h2>
+
+        <details>
+          <summary>Jak najłatwiej poruszać się po Rzymie?</summary>
+          <p>Najwygodniej korzystać z metra oraz pieszych spacerów po historycznym centrum, wspomagając się kartą miejską.</p>
+        </details>
+
+        <details>
+          <summary>Co warto spakować na krótki city break?</summary>
+          <p>Wygodne buty do chodzenia, lekką kurtkę przeciwdeszczową, powerbank oraz dokument tożsamości.</p>
+        </details>
+
+        <details>
+          <summary>Gdzie znajdę szczegółową relację z Włoch?</summary>
+          <p>Pełny opis atrakcji znajdziesz w artykule <a href="#weekend-w-rzymie">Weekend w Rzymie – wieczne miasto w trzy dni</a>.</p>
+        </details>
       </section>
     </main>
 
+    <article class="event">
+      <h2>Spotkanie podróżnicze: Bałkany i Południe Europy</h2>
+      <p><strong>Data:</strong> <time datetime="2026-12-10">10 grudnia 2026</time></p>
+      <p><strong>Miejsce:</strong> Klub Podróżnika, Sala 12</p>
+      <p>Otwarta prelekcja i wymiana wskazówek dotyczących budżetowego planowania wyjazdów po Europie.</p>
+    </article>
+
     <footer>
-      <h3>Napisz do mnie</h3>
+      <p>Kontakt: <a href="mailto:emilia.podroze@example.com">emilia.podroze@example.com</a></p>
+
+      <h2>Napisz do mnie</h2>
+
       <form>
         <fieldset>
           <legend>Dane kontaktowe</legend>
+
           <p>
-            <label for="imie">Imię:</label>
+            <label for="imie">Imię</label>
             <input type="text" id="imie" name="imie">
           </p>
+
           <p>
-            <label for="email">Adres e-mail:</label>
+            <label for="email">Adres e-mail</label>
             <input type="email" id="email" name="email" required>
           </p>
         </fieldset>
 
         <fieldset>
           <legend>Wiadomość</legend>
+
           <p>
-            <label for="temat">Temat:</label>
+            <label for="temat">Temat</label>
             <input type="text" id="temat" name="temat">
           </p>
+
           <p>
-            <label for="wiadomosc">Treść wiadomości:</label>
+            <label for="wiadomosc">Treść wiadomości</label>
             <textarea id="wiadomosc" name="wiadomosc" required></textarea>
           </p>
         </fieldset>
 
-        <p>
-          <button type="submit">Wyślij wiadomość</button>
-        </p>
+        <button type="submit">Wyślij wiadomość</button>
       </form>
 
-      <p>Kontakt mailowy: <a href="mailto:emilia.travel@wp.pl">emilia.travel@wp.pl</a></p>
-      <p><a href="#naglowek-strony">Wróć na górę</a></p>
-      <p>© 2026 Emilia Zmitrowicz. Wszelkie prawa zastrzeżone.</p>
+      <p><a href="#gora">Wróć na górę</a></p>
     </footer>
+
+    <script>
+      const przyciskOtworz = document.getElementById("otworz-pakowanie");
+      const przyciskZamknij = document.getElementById("zamknij-pakowanie");
+      const oknoPakowania = document.getElementById("pakowanie");
+
+      przyciskOtworz.addEventListener("click", function () {
+        oknoPakowania.showModal();
+      });
+
+      przyciskZamknij.addEventListener("click", function () {
+        oknoPakowania.close();
+        przyciskOtworz.focus();
+      });
+
+      oknoPakowania.addEventListener("close", function () {
+        przyciskOtworz.focus();
+      });
+    </script>
   </body>
 </html>
