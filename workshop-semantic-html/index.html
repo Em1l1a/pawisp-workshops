@@ -8,7 +8,7 @@
     <title>Moje podróże - blog podróżniczy</title>
   </head>
 
-  <body>
+  <body id="gora">
     <header id="naglowek-strony">
       <h1>Podróże małe i duże</h1>
       <p>Blog o odkrywaniu nowych miejsc, kultur i niezapomnianych przygodach.</p>
@@ -20,6 +20,7 @@
           <li><a href="#artykuly">Artykuły</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#plan-podrozy">Plan podróży</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
     </header>
@@ -37,7 +38,7 @@
 
         <p>
           Inspiracji do kolejnych wyjazdów szukam między innymi na stronie
-          <a href="https://national-geographic.pl">National Geographic Polska</a>.
+          <a href="https://national-geographic.pl" target="_blank" rel="noopener noreferrer">National Geographic Polska</a>.
         </p>
       </section>
 
@@ -191,44 +192,55 @@
           <li>Zaplanowanie szczegółowej trasy zwiedzania punktów widokowych.</li>
           <li>Spakowanie ubrań dopasowanych do słonecznej pogody oraz wygodnych butów.</li>
         </ol>
+
+        <table>
+          <caption>Przykładowy budżet weekendu w Rzymie dla jednej osoby</caption>
+          <thead>
+            <tr>
+              <th scope="col">Wydatek</th>
+              <th scope="col">Koszt (PLN)</th>
+              <th scope="col">Uwagi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Lot w obie strony</th>
+              <td>420</td>
+              <td>Cena za jedną osobę</td>
+            </tr>
+            <tr>
+              <th scope="row">Nocleg</th>
+              <td>300</td>
+              <td>Dwie noce</td>
+            </tr>
+            <tr>
+              <th scope="row">Jedzenie</th>
+              <td>180</td>
+              <td>Trzy dni</td>
+            </tr>
+            <tr>
+              <th scope="row">Transport miejski</th>
+              <td>60</td>
+              <td>Przejazdy na miejscu</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Razem</th>
+              <td>960 zł</td>
+              <td>Budżet ćwiczeniowy</td>
+            </tr>
+          </tfoot>
+        </table>
       </section>
-    </main>
 
-    <footer>
-      <h3>Napisz do mnie</h3>
-      <form>
-        <fieldset>
-          <legend>Dane kontaktowe</legend>
-          <p>
-            <label for="imie">Imię:</label>
-            <input type="text" id="imie" name="imie">
-          </p>
-          <p>
-            <label for="email">Adres e-mail:</label>
-            <input type="email" id="email" name="email" required>
-          </p>
-        </fieldset>
+      <section id="faq">
+        <h2>Najczęstsze pytania</h2>
 
-        <fieldset>
-          <legend>Wiadomość</legend>
-          <p>
-            <label for="temat">Temat:</label>
-            <input type="text" id="temat" name="temat">
-          </p>
-          <p>
-            <label for="wiadomosc">Treść wiadomości:</label>
-            <textarea id="wiadomosc" name="wiadomosc" required></textarea>
-          </p>
-        </fieldset>
+        <details>
+          <summary>Jak najłatwiej poruszać się po Rzymie?</summary>
+          <p>Najwygodniej korzystać z metra oraz pieszych spacerów po historycznym centrum, wspomagając się kartą miejską.</p>
+        </details>
 
-        <p>
-          <button type="submit">Wyślij wiadomość</button>
-        </p>
-      </form>
-
-      <p>Kontakt mailowy: <a href="mailto:emilia.travel@wp.pl">emilia.travel@wp.pl</a></p>
-      <p><a href="#naglowek-strony">Wróć na górę</a></p>
-      <p>© 2026 Emilia Zmitrowicz. Wszelkie prawa zastrzeżone.</p>
-    </footer>
-  </body>
-</html>
+        <details>
+          <summary>Co warto spakować na krótki city break?</summary>
