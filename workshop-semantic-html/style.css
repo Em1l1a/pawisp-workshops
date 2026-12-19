@@ -45,7 +45,14 @@ header#naglowek-strony {
   box-shadow: 0 2px 10px rgba(23, 44, 55, 0.06);
 }
 
-h1 { font-size: 2.5rem; font-weight: 700; color: var(--color-accent); margin-bottom: 8px; }
+/* Płynny rozmiar tytułu strony (Zadanie 28) */
+h1 {
+  font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
 h2 { font-size: 1.75rem; font-weight: 700; color: var(--color-accent); margin-bottom: 14px; border-bottom: 2px solid var(--color-border); padding-bottom: 6px; }
 h3 { font-size: 1.25rem; font-weight: 700; color: var(--color-text); margin: 18px 0 10px; }
 h4 { font-size: 1.08rem; font-weight: 700; color: var(--color-accent); margin: 16px 0 8px; }
@@ -82,7 +89,7 @@ p { margin-bottom: 14px; }
   color: #ffffff;
 }
 
-/* Linki ogólne w treści i obrys fokusu (Zadanie 27) */
+/* Linki ogólne w treści i obrys fokusu (Zadania 27, 28) */
 a {
   color: var(--color-accent);
   text-decoration: underline;
@@ -97,7 +104,8 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+.table-scroll:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
@@ -133,7 +141,7 @@ li { margin-bottom: 6px; }
   margin-bottom: 0.5rem;
 }
 
-/* Wyróżnienia, cytaty, tabela i dialog */
+/* Wyróżnienia, cytaty, tabela z przewijaniem i dialog (Zadanie 28) */
 mark { background-color: #fff3a8; color: var(--color-text); padding: 2px 6px; border-radius: 4px; }
 strong { font-weight: 700; }
 em { font-style: italic; }
@@ -154,10 +162,15 @@ aside {
   margin: 16px 0;
 }
 
+.table-scroll {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
 table {
   width: 100%;
+  min-width: 30rem;
   max-width: 650px;
-  margin: 16px 0;
 }
 
 caption {
@@ -206,14 +219,23 @@ summary {
   color: var(--color-accent);
 }
 
-/* Obrazki, mapy, SVG i Canvas */
+/* Obrazki, mapa, SVG i Canvas (Zadanie 28) */
 img, svg, canvas {
   max-width: 100%;
   height: auto;
   border-radius: 8px;
 }
 
-iframe, object {
+iframe {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 12 / 7;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+object {
   max-width: 100%;
   border: 1px solid var(--color-border);
   border-radius: 8px;
@@ -229,11 +251,23 @@ figcaption {
   margin-top: 6px;
 }
 
-/* Galeria w Gridzie (Zadanie 26) */
+/* Responsywna galeria w Gridzie – Mobile First (Zadanie 28) */
 .galeria {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .galeria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .galeria figure {
@@ -248,7 +282,7 @@ figcaption {
   object-position: center;
 }
 
-/* Formularz kontaktowy */
+/* Formularz kontaktowy (Zadanie 28) */
 fieldset {
   border: 1px solid var(--color-border);
   border-radius: 8px;
@@ -272,7 +306,7 @@ input[type="text"],
 input[type="email"],
 textarea {
   width: 100%;
-  max-width: 480px;
+  max-width: 32rem;
   padding: 9px 12px;
   border: 1px solid var(--color-border);
   border-radius: 6px;
