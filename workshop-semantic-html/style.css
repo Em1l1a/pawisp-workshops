@@ -1,0 +1,273 @@
+/* Reset podstawowych stylów i globalny box-sizing (Zadanie 25) */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
+body { line-height: 1; }
+ol, ul { list-style: none; }
+blockquote, q { quotes: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+
+/* Baza strony (Zadanie 23 i Zadanie 25) */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.65;
+  background-color: #f4f7fa;
+  color: #172c37;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-block: 1.5rem;
+}
+
+header#naglowek-strony, main, article.event, footer {
+  margin-bottom: 28px;
+}
+
+/* Nagłówek główny i nawigacja */
+header#naglowek-strony {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 12px;
+  border-left: 6px solid #145a83;
+  box-shadow: 0 2px 10px rgba(23, 44, 55, 0.06);
+}
+
+h1 { font-size: 2.1rem; font-weight: 700; color: #145a83; margin-bottom: 8px; }
+h2 { font-size: 1.55rem; font-weight: 700; color: #145a83; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+h3 { font-size: 1.3rem; font-weight: 700; color: #172c37; margin: 18px 0 10px; }
+h4 { font-size: 1.08rem; font-weight: 700; color: #145a83; margin: 16px 0 8px; }
+p { margin-bottom: 14px; }
+
+/* Nawigacja we Flexboxie (Zadanie 26) */
+.site-nav ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.site-nav li {
+  margin: 0;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  background-color: #e8f1f8;
+  color: #145a83;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.site-nav a:hover {
+  background-color: #145a83;
+  color: #ffffff;
+}
+
+/* Linki ogólne */
+a { color: #145a83; text-decoration-thickness: 1.5px; }
+a:hover { color: #0d3d59; }
+
+/* Karty sekcji, wydarzeń i stopka */
+section, article.event, footer {
+  background: #ffffff;
+  padding: 24px 28px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(23, 44, 55, 0.05);
+}
+
+/* Karty artykułów (Zadanie 25) */
+.post-card {
+  background: #f9fbfd;
+  padding: 1rem;
+  border: 1px solid #78909c;
+  border-radius: 0.75rem;
+  margin-top: 20px;
+}
+
+/* Listy (Zadanie 24) */
+ul { list-style: disc; padding-left: 24px; margin-bottom: 16px; }
+ol { list-style: decimal; padding-left: 24px; margin-bottom: 16px; }
+li { margin-bottom: 6px; }
+
+.country-list > li {
+  margin-bottom: 0.5rem;
+}
+
+/* Wyróżnienia, cytaty, tabela i dialog */
+mark { background-color: #fff3a8; color: #172c37; padding: 2px 6px; border-radius: 4px; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  background: #eef4f9;
+  border-left: 4px solid #145a83;
+  border-radius: 0 8px 8px 0;
+}
+
+aside {
+  padding: 14px 18px;
+  background: #f0f6fa;
+  border: 1px solid #d0e1ee;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  max-width: 650px;
+  margin: 16px 0;
+}
+
+caption {
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: left;
+  color: #145a83;
+}
+
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+thead, tfoot {
+  background-color: #eef4f9;
+  font-weight: 700;
+}
+
+dialog {
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #78909c;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #172c37;
+  max-width: 400px;
+}
+
+dialog::backdrop {
+  background: rgba(23, 44, 55, 0.5);
+}
+
+details {
+  background: #f9fbfd;
+  border: 1px solid #dce5ee;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: #145a83;
+}
+
+/* Obrazki, mapy, SVG i Canvas */
+img, svg, canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+iframe, object {
+  max-width: 100%;
+  border: 1px solid #dce5ee;
+  border-radius: 8px;
+}
+
+figure {
+  margin: 18px 0;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #4a6070;
+  margin-top: 6px;
+}
+
+/* Galeria w Gridzie (Zadanie 26) */
+.galeria {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.galeria figure {
+  margin: 0;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Formularz kontaktowy */
+fieldset {
+  border: 1px solid #cfdbe6;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+legend {
+  font-weight: 700;
+  color: #145a83;
+  padding: 0 8px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  max-width: 480px;
+  padding: 9px 12px;
+  border: 1px solid #bccad8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #172c37;
+  background: #ffffff;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  background-color: #145a83;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0e4363;
+}
