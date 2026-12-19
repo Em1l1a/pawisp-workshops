@@ -1,13 +1,26 @@
-/* Zmienne kolorów (Zadanie 27) */
+/* ==========================================================================
+   1. ZMIENNE (Kolory, odstępy, zaokrąglenia)
+   ========================================================================== */
 :root {
   --color-bg: #f4f7fa;
   --color-surface: #ffffff;
   --color-text: #172c37;
   --color-accent: #145a83;
+  --color-accent-hover: #0e4363;
   --color-border: #78909c;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-card: 0.75rem;
 }
 
-/* Reset podstawowych stylów i globalny box-sizing (Zadanie 25) */
+/* ==========================================================================
+   2. BAZA I TYPOGRAFIA
+   ========================================================================== */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -19,7 +32,6 @@ ol, ul { list-style: none; }
 blockquote, q { quotes: none; }
 table { border-collapse: collapse; border-spacing: 0; }
 
-/* Baza strony (Zadania 23, 25, 27) */
 body {
   font-family: system-ui, sans-serif;
   font-size: 1rem;
@@ -28,21 +40,148 @@ body {
   color: var(--color-text);
   max-width: 70rem;
   margin-inline: auto;
-  padding-inline: 1rem;
-  padding-block: 1.5rem;
+  padding-inline: var(--space-md);
+  padding-block: var(--space-lg);
 }
 
-.site-header, main, article.event, footer {
-  margin-bottom: 28px;
+h1 {
+  font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
 }
 
-/* Nagłówek główny i nawigacja (Zadanie 29) */
-.site-header {
+h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.375rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+h4 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+.table-scroll:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+ul {
+  list-style: disc;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+ol {
+  list-style: decimal;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+li {
+  margin-bottom: 0.375rem;
+}
+
+.country-list > li {
+  margin-bottom: var(--space-sm);
+}
+
+mark {
+  background-color: #fff3a8;
+  color: var(--color-text);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+img, svg, canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+iframe {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 12 / 7;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+object {
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+figure {
+  margin: var(--space-md) 0;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #4a6070;
+  margin-top: 0.375rem;
+}
+
+/* ==========================================================================
+   3. UKŁAD STRONY
+   ========================================================================== */
+.site-header,
+main,
+section,
+article.event,
+footer {
+  margin-bottom: var(--space-lg);
+}
+
+.site-header,
+section,
+article.event,
+footer {
   background-color: var(--color-surface);
-  padding: 28px;
-  border-radius: 12px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 10px rgba(23, 44, 55, 0.05);
+}
+
+.site-header {
   border-left: 6px solid var(--color-accent);
-  box-shadow: 0 2px 10px rgba(23, 44, 55, 0.06);
 }
 
 @media (min-width: 40rem) {
@@ -59,27 +198,18 @@ body {
   }
 }
 
-/* Płynny rozmiar tytułu strony (Zadanie 28) */
-h1 {
-  font-size: clamp(1.8rem, 1rem + 3vw, 3rem);
-  font-weight: 700;
-  color: var(--color-accent);
-  margin-bottom: 8px;
-}
+/* ==========================================================================
+   4. KOMPONENTY
+   ========================================================================== */
 
-h2 { font-size: 1.75rem; font-weight: 700; color: var(--color-accent); margin-bottom: 14px; border-bottom: 2px solid var(--color-border); padding-bottom: 6px; }
-h3 { font-size: 1.25rem; font-weight: 700; color: var(--color-text); margin: 18px 0 10px; }
-h4 { font-size: 1.08rem; font-weight: 700; color: var(--color-accent); margin: 16px 0 8px; }
-p { margin-bottom: 14px; }
-
-/* Nawigacja we Flexboxie (Zadania 26, 30) */
+/* --- Nawigacja --- */
 .site-nav ul {
   list-style: none;
   padding-left: 0;
-  margin: 16px 0 0;
+  margin: var(--space-md) 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+  gap: var(--space-sm) var(--space-md);
 }
 
 .site-nav li {
@@ -94,8 +224,8 @@ p { margin-bottom: 14px; }
   background-color: #e8f1f8;
   color: var(--color-accent);
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 6px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
   transition: background-color 150ms ease;
 }
 
@@ -104,43 +234,28 @@ p { margin-bottom: 14px; }
   color: #ffffff;
 }
 
-/* Linki ogólne w treści i obrys fokusu (Zadania 27, 28, 30) */
-a {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a {
+    transition: none;
+  }
 }
 
-a:hover {
-  color: #0d3d59;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-summary:focus-visible,
-.table-scroll:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-/* Karty sekcji, wydarzeń i stopka */
-section, article.event, footer {
-  background-color: var(--color-surface);
-  padding: 24px 28px;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 10px rgba(23, 44, 55, 0.05);
-}
-
-/* Karty artykułów i etykieta wyróżnionego wpisu (Zadania 25, 27, 29) */
+/* --- Karty artykułów (BEM) --- */
 .post-card {
   background-color: var(--color-surface);
-  padding: 1rem;
+  padding: var(--space-md);
   border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  margin-top: 20px;
+  border-radius: var(--radius-card);
+  margin-top: var(--space-lg);
+}
+
+.post-card--featured {
+  border: 2px solid var(--color-accent);
+}
+
+.post-card__title {
+  margin-top: 0;
+  color: var(--color-accent);
 }
 
 .post-card p {
@@ -155,7 +270,7 @@ section, article.event, footer {
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-sm);
 }
 
 @media (min-width: 40rem) {
@@ -172,150 +287,27 @@ section, article.event, footer {
   }
 }
 
-/* Listy (Zadanie 24) */
-ul { list-style: disc; padding-left: 24px; margin-bottom: 16px; }
-ol { list-style: decimal; padding-left: 24px; margin-bottom: 16px; }
-li { margin-bottom: 6px; }
-
-.country-list > li {
-  margin-bottom: 0.5rem;
-}
-
-/* Wyróżnienia, cytaty, tabela z przewijaniem, dialog i FAQ (Zadania 28, 29, 30) */
-mark { background-color: #fff3a8; color: var(--color-text); padding: 2px 6px; border-radius: 4px; }
-strong { font-weight: 700; }
-em { font-style: italic; }
-
+/* --- Cytaty i ramki poboczne --- */
 blockquote {
-  margin: 16px 0;
-  padding: 12px 18px;
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
   background: #eef4f9;
   border-left: 4px solid var(--color-accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 aside {
-  padding: 14px 18px;
+  padding: var(--space-md);
   background: #f0f6fa;
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  margin: 16px 0;
+  border-radius: var(--radius-md);
+  margin: var(--space-md) 0;
 }
 
-.table-scroll {
-  overflow-x: auto;
-  margin: 16px 0;
-}
-
-table {
-  width: 100%;
-  min-width: 30rem;
-  max-width: 650px;
-}
-
-caption {
-  font-weight: 700;
-  margin-bottom: 8px;
-  text-align: left;
-  color: var(--color-accent);
-}
-
-th, td {
-  border: 1px solid var(--color-border);
-  padding: 8px 12px;
-  text-align: left;
-}
-
-thead, tfoot {
-  background-color: #eef4f9;
-  font-weight: 700;
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-dialog {
-  margin: auto;
-  padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  max-width: 400px;
-}
-
-dialog[open] {
-  animation: dialog-in 180ms ease-out;
-}
-
-dialog::backdrop {
-  background-color: rgb(23 44 55 / 65%);
-}
-
-details {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 10px;
-}
-
-summary {
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--color-accent);
-}
-
-details[open] > summary {
-  font-weight: 800;
-  color: #0d3d59;
-  margin-bottom: 8px;
-}
-
-/* Obrazki, mapa, SVG i Canvas (Zadanie 28) */
-img, svg, canvas {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-
-iframe {
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  aspect-ratio: 12 / 7;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-}
-
-object {
-  max-width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-}
-
-figure {
-  margin: 18px 0;
-}
-
-figcaption {
-  font-size: 0.9rem;
-  color: #4a6070;
-  margin-top: 6px;
-}
-
-/* Responsywna galeria w Gridzie – Mobile First (Zadanie 28) */
+/* --- Galeria (Grid) --- */
 .galeria {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-md);
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -343,24 +335,111 @@ figcaption {
   object-position: center;
 }
 
-/* Formularz kontaktowy i przyciski (Zadania 28, 30) */
+/* --- Tabela budżetu --- */
+.table-scroll {
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+}
+
+table {
+  width: 100%;
+  min-width: 30rem;
+  max-width: 650px;
+}
+
+caption {
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  text-align: left;
+  color: var(--color-accent);
+}
+
+th, td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+}
+
+thead, tfoot {
+  background-color: #eef4f9;
+  font-weight: 700;
+}
+
+/* --- Okno dialogowe --- */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+dialog {
+  margin: auto;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  max-width: 400px;
+}
+
+dialog[open] {
+  animation: dialog-in 180ms ease-out;
+}
+
+dialog::backdrop {
+  background-color: rgb(23 44 55 / 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
+
+/* --- FAQ (Details / Summary) --- */
+details {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-accent);
+}
+
+details[open] > summary {
+  font-weight: 800;
+  color: var(--color-accent-hover);
+  margin-bottom: var(--space-sm);
+}
+
+/* --- Formularz i przyciski --- */
 fieldset {
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
 }
 
 legend {
   font-weight: 700;
   color: var(--color-accent);
-  padding: 0 8px;
+  padding: 0 var(--space-sm);
 }
 
 label {
   display: block;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 0.25rem;
 }
 
 input[type="text"],
@@ -368,9 +447,9 @@ input[type="email"],
 textarea {
   width: 100%;
   max-width: 32rem;
-  padding: 9px 12px;
+  padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--color-text);
@@ -387,28 +466,22 @@ button {
   color: #ffffff;
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 10px 18px;
-  border-radius: 6px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 150ms ease;
 }
 
 button:hover {
-  background-color: #0e4363;
+  background-color: var(--color-accent-hover);
 }
 
 button:active {
   transform: translateY(1px);
 }
 
-/* Preferencje ograniczonego ruchu (Zadanie 30) */
 @media (prefers-reduced-motion: reduce) {
-  dialog[open] {
-    animation: none;
-  }
-
-  button,
-  .site-nav a {
+  button {
     transition: none;
   }
 
