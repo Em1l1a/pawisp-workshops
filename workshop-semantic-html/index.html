@@ -7,7 +7,7 @@
     <title>Moje podróże - blog podróżniczy</title>
   </head>
 
-  <body>
+  <body id="gora">
     <header id="naglowek-strony">
       <h1>Podróże małe i duże</h1>
       <p>Blog o odkrywaniu nowych miejsc, kultur i niezapomnianych przygodach.</p>
@@ -19,6 +19,7 @@
           <li><a href="#artykuly">Artykuły</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#plan-podrozy">Plan podróży</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
     </header>
@@ -69,7 +70,7 @@
           <li><a href="#uroki-santorini">Słoneczne Santorini – grecki raj na ziemi</a></li>
         </ul>
 
-        <article id="weekend-w-rzymie">
+        <article id="weekend-w-rzymie" class="post-card">
           <header>
             <h3>Weekend w <mark>Rzymie</mark> – wieczne miasto w trzy dni</h3>
             <p>Autor: Emilia Zmitrowicz</p>
@@ -171,7 +172,7 @@
           </p>
         </article>
 
-        <article id="weekend-w-pradze">
+        <article id="weekend-w-pradze" class="post-card">
           <header>
             <h3>Magiczna Praga – urok stolicy Czech</h3>
             <p>Autor: Emilia Zmitrowicz</p>
@@ -195,7 +196,7 @@
           </ul>
         </article>
 
-        <article id="uroki-santorini">
+        <article id="uroki-santorini" class="post-card">
           <header>
             <h3>Słoneczne Santorini – grecki raj na ziemi</h3>
             <p>Autor: Emilia Zmitrowicz</p>
@@ -207,7 +208,7 @@
           </p>
 
           <p>
-            Wyspa zachwyca również swoimi nietypowymi, czarnymi plażami wulkanicznymi, takimi jak Kamari, gdzie można odpocć i spróbować pysznej greckiej kuchni.
+            Wyspa zachwyca również swoimi nietypowymi, czarnymi plażami wulkanicznymi, takimi jak Kamari, gdzie można odpocząć i spróbować pysznej greckiej kuchni.
           </p>
 
           <h4>Co warto zobaczyć?</h4>
@@ -254,8 +255,97 @@
           <li>Zaplanowanie szczegółowej trasy zwiedzania punktów widokowych.</li>
           <li>Spakowanie ubrań dopasowanych do słonecznej pogody oraz wygodnych butów.</li>
         </ol>
+
+        <p>
+          <label for="postep-podrozy">Postęp przygotowań</label>
+          <progress id="postep-podrozy" value="3" max="5"></progress>
+          Ukończono 3 z 5 kroków
+        </p>
+
+        <table>
+          <caption>Przykładowy budżet weekendu w Rzymie dla jednej osoby</caption>
+          <thead>
+            <tr>
+              <th scope="col">Wydatek</th>
+              <th scope="col">Koszt (PLN)</th>
+              <th scope="col">Uwagi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Lot w obie strony</th>
+              <td>420</td>
+              <td>Cena za jedną osobę</td>
+            </tr>
+            <tr>
+              <th scope="row">Nocleg</th>
+              <td>300</td>
+              <td>Dwie noce</td>
+            </tr>
+            <tr>
+              <th scope="row">Jedzenie</th>
+              <td>180</td>
+              <td>Trzy dni</td>
+            </tr>
+            <tr>
+              <th scope="row">Transport miejski</th>
+              <td>60</td>
+              <td>Przejazdy na miejscu</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Razem</th>
+              <td>960 zł</td>
+              <td>Budżet ćwiczeniowy</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <button type="button" id="otworz-pakowanie">
+          Otwórz listę rzeczy do spakowania
+        </button>
+
+        <dialog id="pakowanie" aria-labelledby="tytul-pakowania">
+          <h3 id="tytul-pakowania">Co spakować?</h3>
+          <ul>
+            <li>Dokument tożsamości</li>
+            <li>Butelka wody</li>
+            <li>Wygodne buty</li>
+            <li>Powerbank</li>
+          </ul>
+          <button type="button" id="zamknij-pakowanie">
+            Zamknij
+          </button>
+        </dialog>
+      </section>
+
+      <section id="faq">
+        <h2>Najczęstsze pytania</h2>
+
+        <details>
+          <summary>Gdzie zaczyna się spacer?</summary>
+          <p>Przy Koloseum. Następnie przejdź na Piazza Venezia i zakończ spacer przy Panteonie.</p>
+        </details>
+
+        <details>
+          <summary>Co zabrać na spacer?</summary>
+          <p>Wodę, wygodne buty i naładowany telefon z mapą.</p>
+        </details>
+
+        <details>
+          <summary>Gdzie znajdę całą trasę?</summary>
+          <p>Zobacz artykuł <a href="#weekend-w-rzymie">Weekend w Rzymie</a>.</p>
+        </details>
       </section>
     </main>
+
+    <article class="event">
+      <h2>Warsztaty z Reacta</h2>
+      <p><strong>Data:</strong> 14 czerwca 2025</p>
+      <p><strong>Miejsce:</strong> Aula 101</p>
+      <p>Spotkanie dla osób uczących się frameworków frontendowych.</p>
+    </article>
 
     <footer>
       <h3>Napisz do mnie</h3>
@@ -290,9 +380,28 @@
       </form>
 
       <p>Kontakt mailowy: <a href="mailto:emilia.travel@wp.pl">emilia.travel@wp.pl</a></p>
-      <p><a href="#naglowek-strony">Wróć na górę</a></p>
+      <p><a href="#gora">Wróć na górę</a></p>
       <p>© 2026 Emilia Zmitrowicz. Wszelkie prawa zastrzeżone.</p>
     </footer>
+
+    <script>
+      const przyciskOtworz = document.getElementById("otworz-pakowanie");
+      const przyciskZamknij = document.getElementById("zamknij-pakowanie");
+      const oknoPakowania = document.getElementById("pakowanie");
+
+      przyciskOtworz.addEventListener("click", function () {
+        oknoPakowania.showModal();
+      });
+
+      przyciskZamknij.addEventListener("click", function () {
+        oknoPakowania.close();
+        przyciskOtworz.focus();
+      });
+
+      oknoPakowania.addEventListener("close", function () {
+        przyciskOtworz.focus();
+      });
+    </script>
 
     <script>
       {
