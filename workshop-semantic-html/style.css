@@ -42,20 +42,24 @@ h3 { font-size: 1.3rem; font-weight: 700; color: #172c37; margin: 18px 0 10px; }
 h4 { font-size: 1.08rem; font-weight: 700; color: #145a83; margin: 16px 0 8px; }
 p { margin-bottom: 14px; }
 
-/* Nawigacja */
+/* Nawigacja we Flexboxie (Zadanie 26) */
 .site-nav ul {
   list-style: none;
-  padding: 0;
+  padding-left: 0;
   margin: 16px 0 0;
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
 
-.site-nav li { margin: 0; }
+.site-nav li {
+  margin: 0;
+}
 
 .site-nav a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   background-color: #e8f1f8;
   color: #145a83;
@@ -194,6 +198,25 @@ figcaption {
   font-size: 0.9rem;
   color: #4a6070;
   margin-top: 6px;
+}
+
+/* Galeria w Gridzie (Zadanie 26) */
+.galeria {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.galeria figure {
+  margin: 0;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* Formularz kontaktowy */
