@@ -1,5 +1,11 @@
-/* Reset podstawowych stylów */
-*, *::before, *::after { margin: 0; padding: 0; border: 0; box-sizing: border-box; }
+/* Reset podstawowych stylów i globalny box-sizing (Zadanie 25) */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
 body { line-height: 1; }
 ol, ul { list-style: none; }
 blockquote, q { quotes: none; }
