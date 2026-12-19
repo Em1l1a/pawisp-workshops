@@ -183,3 +183,7 @@ button[type="submit"] {
 button[type="submit"]:hover {
   background-color: #0e4363;
 }
+/* Zadanie 24: odstęp tylko pod głównymi elementami listy krajów */
+.country-list > li {
+  margin-bottom: 0.5rem;
+}
